@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liên Hệ | Contact</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue-deep: #0a2463;
+      --blue-mid: #1e5799;
+      --blue-bright: #2776c8;
+      --blue-glow: #4da3ff;
+      --blue-light: #e8f2ff;
+      --blue-pale: #f0f6ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: linear-gradient(135deg, #f0f6ff 0%, #e0edff 40%, #dbeafe 100%);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Background decorative blobs */
+    .bg-blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Card glass effect */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    /* Left info panel */
+    .info-panel {
+      background: linear-gradient(160deg, #1e4fa3 0%, #0a2463 55%, #071a4a 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .info-panel::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 280px;
+      height: 280px;
+      background: rgba(77, 163, 255, 0.15);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .info-panel::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      left: -60px;
+      width: 320px;
+      height: 320px;
+      background: rgba(30, 87, 153, 0.25);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Info items */
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .info-item:last-child { border-bottom: none; }
+
+    .info-item:hover {
+      transform: translateX(6px);
+    }
+
+    .info-icon {
+      width: 46px;
+      height: 46px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.18);
+      transition: background 0.3s ease;
+    }
+
+    .info-item:hover .info-icon {
+      background: rgba(77, 163, 255, 0.28);
+    }
+
+    /* Form inputs */
+    .form-input {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1.5px solid #dbeafe;
+      border-radius: 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: #1e3a5f;
+      background: #f7faff;
+      outline: none;
+      transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .form-input::placeholder { color: #94b4d4; }
+
+    .form-input:focus {
+      border-color: #2776c8;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(39, 118, 200, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .form-input:hover:not(:focus) {
+      border-color: #93c5fd;
+      background: #fff;
+    }
+
+    textarea.form-input {
+      resize: none;
+      min-height: 140px;
+    }
+
+    /* Submit button */
+    .btn-send {
+      width: 100%;
+      padding: 16px 24px;
+      background: linear-gradient(135deg, #2776c8 0%, #1a5caa 100%);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+      box-shadow: 0 6px 24px rgba(39, 118, 200, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-send::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-send:hover::before { left: 100%; }
+
+    .btn-send:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(39, 118, 200, 0.45);
+      background: linear-gradient(135deg, #2f84db 0%, #2166bb 100%);
+    }
+
+    .btn-send:active {
+      transform: translateY(0px) scale(0.99);
+      box-shadow: 0 4px 14px rgba(39, 118, 200, 0.3);
+    }
+
+    /* Social links */
+    .social-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+    }
+
+    .social-btn:hover {
+      background: rgba(77, 163, 255, 0.3);
+      border-color: rgba(77, 163, 255, 0.5);
+      color: #fff;
+      transform: translateY(-3px);
+    }
+
+    /* Label */
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #3b6fa8;
+      margin-bottom: 8px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    /* Main container */
+    .page-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .main-card {
+      width: 100%;
+      max-width: 1000px;
+      border-radius: 32px;
+      box-shadow:
+        0 32px 80px rgba(10, 36, 99, 0.14),
+        0 8px 24px rgba(10, 36, 99, 0.08);
+      overflow: hidden;
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+    }
+
+    @media (max-width: 768px) {
+      .grid-layout { grid-template-columns: 1fr; }
+      .info-panel { border-radius: 0; }
+      .main-card { border-radius: 24px; }
+    }
+
+    /* Success notification */
+    .toast {
+      position: fixed;
+      top: 28px;
+      right: 28px;
+      background: #fff;
+      border-left: 4px solid #2776c8;
+      border-radius: 14px;
+      padding: 16px 22px;
+      box-shadow: 0 10px 40px rgba(10,36,99,0.14);
+      font-size: 15px;
+      color: #1e3a5f;
+      font-weight: 500;
+      transform: translateX(120%);
+      transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toast.show { transform: translateX(0); }
+
+    /* Decorative pattern in info panel */
+    .dot-grid {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      opacity: 0.1;
+    }
+
+    /* Subtle nav bar */
+    .nav-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(39,118,200,0.1);
+      color: #2776c8;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .nav-tag-dot {
+      width: 6px;
+      height: 6px;
+      background: #2776c8;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    /* Floating animation for blobs */
+    @keyframes floatA {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(30px, -20px); }
+    }
+
+    @keyframes floatB {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-25px, 30px); }
+    }
+
+    .blob-a { animation: floatA 12s ease-in-out infinite; }
+    .blob-b { animation: floatB 16s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+
+<!-- Background blobs -->
+<div class="bg-blob blob-a" style="width:480px;height:480px;background:#2776c8;top:-100px;left:-120px;"></div>
+<div class="bg-blob blob-b" style="width:360px;height:360px;background:#3b82f6;bottom:-80px;right:-80px;"></div>
+<div class="bg-blob" style="width:250px;height:250px;background:#93c5fd;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast">
+  <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="#2776c8" stroke-width="2"/><path d="M8 12.5l3 3 5-5" stroke="#2776c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  Tin nhắn đã được gửi thành công!
+</div>
+
+<div class="page-wrapper">
+  <div class="main-card glass-card">
+    <div class="grid-layout">
+
+      <!-- LEFT: Info Panel -->
+      <div class="info-panel p-10 relative" style="z-index:1;">
+
+        <!-- Decorative dot grid -->
+        <svg class="dot-grid" width="120" height="120" viewBox="0 0 120 120">
+          <pattern id="dots" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.5" fill="white"/>
+          </pattern>
+          <rect width="120" height="120" fill="url(#dots)"/>
+        </svg>
+
+        <div style="position:relative;z-index:2;">
+          <div style="margin-bottom: 32px;">
+            <!-- Logo / Brand -->
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:28px;">
+              <div style="width:42px;height:42px;background:linear-gradient(135deg,#4da3ff,#2776c8);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+                <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="M2 17l10 5 10-5" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="M2 12l10 5 10-5" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>
+              </div>
+              <span style="color:rgba(255,255,255,0.9);font-size:17px;font-weight:600;font-family:'DM Sans',sans-serif;letter-spacing:0.2px;">Võ Thái Dương</span>
+            </div>
+
+            <h2 style="color:#fff;font-size:26px;line-height:1.3;margin:0 0 12px;">Hãy kết nối<br/>cùng chúng tôi</h2>
+            <p style="color:rgba(255,255,255,0.55);font-size:14px;line-height:1.7;margin:0;font-family:'DM Sans',sans-serif;font-weight:300;">Chúng tôi luôn sẵn sàng lắng nghe và hỗ trợ bạn trong vòng 24 giờ.</p>
+          </div>
+
+          <!-- Info items -->
+          <div>
+            <div class="info-item">
+              <div class="info-icon">
+                <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M12 2C8.134 2 5 5.134 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.866-3.134-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z" stroke="rgba(255,255,255,0.85)" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <p style="color:rgba(255,255,255,0.5);font-size:12px;margin:0 0 4px;text-transform:uppercase;letter-spacing:0.6px;font-weight:500;">Địa chỉ</p>
+                <p style="color:rgba(255,255,255,0.9);font-size:14px;margin:0;line-height:1.6;">180 Cao Lỗ Phường Chánh Hưng<br/>TP. Hồ Chí Minh</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">
+                <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="rgba(255,255,255,0.85)" stroke-width="1.8"/><polyline points="22,6 12,13 2,6" stroke="rgba(255,255,255,0.85)" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <p style="color:rgba(255,255,255,0.5);font-size:12px;margin:0 0 4px;text-transform:uppercase;letter-spacing:0.6px;font-weight:500;">Email</p>
+                <p style="color:rgba(255,255,255,0.9);font-size:14px;margin:0;">hello@nexastudio.vn</p>
+                <p style="color:rgba(255,255,255,0.9);font-size:14px;margin:4px 0 0;">support@nexastudio.vn</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">
+                <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke="rgba(255,255,255,0.85)" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <p style="color:rgba(255,255,255,0.5);font-size:12px;margin:0 0 4px;text-transform:uppercase;letter-spacing:0.6px;font-weight:500;">Số điện thoại</p>
+                <p style="color:rgba(255,255,255,0.9);font-size:14px;margin:0;">+84 (0) 383 XXX XXX </p>
+                <p style="color:rgba(255,255,255,0.9);font-size:14px;margin:4px 0 0;">+84 (0) 93 123 4567</p>
+              </div>
+            </div>
+
+            <div class="info-item" style="border-bottom:none;padding-bottom:0;">
+              <div class="info-icon">
+                <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="rgba(255,255,255,0.85)" stroke-width="1.8"/><path d="M12 6v6l4 2" stroke="rgba(255,255,255,0.85)" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <p style="color:rgba(255,255,255,0.5);font-size:12px;margin:0 0 4px;text-transform:uppercase;letter-spacing:0.6px;font-weight:500;">Giờ làm việc</p>
+                <p style="color:rgba(255,255,255,0.9);font-size:14px;margin:0;">Thứ 2 – Thứ 6: 8:00 – 17:30</p>
+                <p style="color:rgba(255,255,255,0.9);font-size:14px;margin:4px 0 0;">Thứ 7: 8:00 – 12:00</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social links -->
+          <div style="margin-top:32px;display:flex;gap:10px;">
+            <a class="social-btn" href="#" title="Facebook">
+              <svg width="17" height="17" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+            <a class="social-btn" href="#" title="Twitter/X">
+              <svg width="17" height="17" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="#" title="LinkedIn">
+              <svg width="17" height="17" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a class="social-btn" href="#" title="Zalo">
+              <svg width="17" height="17" fill="currentColor" viewBox="0 0 24 24"><text x="2" y="17" font-size="12" font-weight="bold" font-family="sans-serif">Z</text></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Form Panel -->
+      <div style="padding: 52px 44px; background: rgba(255,255,255,0.92);">
+
+        <div style="margin-bottom:36px;">
+          <div class="nav-tag">
+            <div class="nav-tag-dot"></div>
+            Liên hệ ngay
+          </div>
+          <h1 style="font-size:32px;color:#0a2463;margin:0 0 10px;line-height:1.2;">Gửi tin nhắn<br/>cho chúng tôi</h1>
+          <p style="color:#5a84b8;font-size:14px;margin:0;line-height:1.6;font-weight:300;">Điền vào biểu mẫu bên dưới và đội ngũ của chúng tôi sẽ phản hồi trong thời gian sớm nhất.</p>
+        </div>
+
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <!-- Row: First + Last name -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+            <div>
+              <label class="form-label" for="firstName">Họ</label>
+              <input class="form-input" type="text" id="firstName" placeholder="Nguyễn" required />
+            </div>
+            <div>
+              <label class="form-label" for="lastName">Tên</label>
+              <input class="form-input" type="text" id="lastName" placeholder="Văn An" required />
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div style="margin-bottom:20px;">
+            <label class="form-label" for="email">Địa chỉ Email</label>
+            <input class="form-input" type="email" id="email" placeholder="you@example.com" required />
+          </div>
+
+          <!-- Phone -->
+          <div style="margin-bottom:20px;">
+            <label class="form-label" for="phone">Số điện thoại <span style="color:#94b4d4;font-weight:400;">(tùy chọn)</span></label>
+            <input class="form-input" type="tel" id="phone" placeholder="0912 345 678" />
+          </div>
+
+          <!-- Subject -->
+          <div style="margin-bottom:20px;">
+            <label class="form-label" for="subject">Chủ đề</label>
+            <select class="form-input" id="subject" style="cursor:pointer;appearance:none;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%234da3ff' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E\");background-repeat:no-repeat;background-position:right 16px center;">
+              <option value="">-- Chọn chủ đề --</option>
+              <option value="support">Hỗ trợ kỹ thuật</option>
+              <option value="sales">Tư vấn & Báo giá</option>
+              <option value="partner">Hợp tác kinh doanh</option>
+              <option value="feedback">Góp ý & Phản hồi</option>
+              <option value="other">Khác</option>
+            </select>
+          </div>
+
+          <!-- Message -->
+          <div style="margin-bottom:28px;">
+            <label class="form-label" for="message">Nội dung tin nhắn</label>
+            <textarea class="form-input" id="message" placeholder="Nhập nội dung bạn muốn gửi đến chúng tôi..." required></textarea>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn-send" id="submitBtn">
+            <svg id="sendIcon" width="18" height="18" fill="none" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13" stroke="white" stroke-width="2" stroke-linecap="round"/><polygon points="22 2 15 22 11 13 2 9 22 2" stroke="white" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>
+            <span id="btnText">Gửi liên hệ</span>
+          </button>
+
+          <!-- Privacy note -->
+          <p style="text-align:center;font-size:12px;color:#94b4d4;margin:16px 0 0;line-height:1.6;">
+            Bằng cách nhấn "Gửi liên hệ", bạn đồng ý với
+            <a href="#" style="color:#2776c8;text-decoration:none;font-weight:500;">Chính sách bảo mật</a>
+            của chúng tôi.
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const sendIcon = document.getElementById('sendIcon');
+
+    // Loading state
+    btn.disabled = true;
+    btn.style.opacity = '0.8';
+    sendIcon.innerHTML = '<circle cx="12" cy="12" r="8" stroke="white" stroke-width="2" stroke-dasharray="50" stroke-dashoffset="0" style="animation:spin 1s linear infinite;transform-origin:center"/>';
+    btnText.textContent = 'Đang gửi...';
+
+    // Add spinner animation
+    const style = document.createElement('style');
+    style.textContent = '@keyframes spin { from { stroke-dashoffset: 50; } to { stroke-dashoffset: -50; } }';
+    document.head.appendChild(style);
+
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.style.opacity = '1';
+      btnText.textContent = 'Gửi liên hệ';
+      sendIcon.innerHTML = '<line x1="22" y1="2" x2="11" y2="13" stroke="white" stroke-width="2" stroke-linecap="round"/><polygon points="22 2 15 22 11 13 2 9 22 2" stroke="white" stroke-width="2" fill="none" stroke-linejoin="round"/>';
+
+      // Show toast
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+
+      // Reset form
+      document.getElementById('contactForm').reset();
+    }, 1800);
+  }
+
+  // Input floating focus effect
+  document.querySelectorAll('.form-input').forEach(input => {
+    input.addEventListener('focus', () => {
+      input.parentElement.querySelector('label') &&
+      (input.parentElement.querySelector('label').style.color = '#2776c8');
+    });
+    input.addEventListener('blur', () => {
+      input.parentElement.querySelector('label') &&
+      (input.parentElement.querySelector('label').style.color = '');
+    });
+  });
+</script>
+</body>
+</html>
